@@ -5,15 +5,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/com
 import { Badge } from '~/components/ui/badge'
 import {
   UsersIcon,
-  CreditCardIcon,
-  SparklesIcon,
-  FlameIcon,
+  BabyIcon,
+  BarChart3Icon,
+  StarIcon,
   ActivityIcon,
-  LayersIcon,
   TrendingUpIcon,
-  CalendarIcon,
+  ClockIcon,
   Loader2Icon,
   ArrowUpRightIcon,
+  CrownIcon,
 } from 'lucide-vue-next'
 
 definePageMeta({
@@ -50,20 +50,6 @@ const timelineMax = computed(() => {
   if (!stats.value?.timeline?.length) return 1
   return Math.max(...stats.value.timeline.map(t => t.count), 1)
 })
-
-// Badge variant para status de suscripción
-const getStatusBadge = (status: string) => {
-  switch (status) {
-    case 'active':
-      return { variant: 'default' as const, label: 'Activa' }
-    case 'pending_payment':
-      return { variant: 'secondary' as const, label: 'Trial' }
-    case 'cancelled':
-      return { variant: 'destructive' as const, label: 'Cancelada' }
-    default:
-      return { variant: 'outline' as const, label: status }
-  }
-}
 </script>
 
 <template>
@@ -104,46 +90,46 @@ const getStatusBadge = (status: string) => {
           <CardContent>
             <div class="text-2xl font-bold">{{ stats.users?.total ?? 0 }}</div>
             <p class="text-xs text-muted-foreground">
-              +{{ stats.users?.today ?? 0 }} hoy · {{ stats.users?.active ?? 0 }} activos
+              +{{ stats.users?.today ?? 0 }} hoy
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle class="text-sm font-medium">Suscripciones Activas</CardTitle>
-            <CreditCardIcon class="h-4 w-4 text-emerald-500" />
+            <CardTitle class="text-sm font-medium">Perfiles de Niños</CardTitle>
+            <BabyIcon class="h-4 w-4 text-violet-500" />
           </CardHeader>
           <CardContent>
-            <div class="text-2xl font-bold">{{ stats.subscriptions?.active ?? 0 }}</div>
+            <div class="text-2xl font-bold">{{ stats.children?.total ?? 0 }}</div>
             <p class="text-xs text-muted-foreground">
-              {{ stats.subscriptions?.trial ?? 0 }} en trial
+              +{{ stats.children?.today ?? 0 }} hoy
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle class="text-sm font-medium">Generaciones Hoy</CardTitle>
-            <SparklesIcon class="h-4 w-4 text-violet-500" />
+            <CardTitle class="text-sm font-medium">Usuarios Premium</CardTitle>
+            <CrownIcon class="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div class="text-2xl font-bold">{{ stats.generations?.today ?? 0 }}</div>
+            <div class="text-2xl font-bold">{{ stats.users?.premium ?? 0 }}</div>
             <p class="text-xs text-muted-foreground">
-              {{ stats.generations?.period ?? 0 }} últimos {{ stats.periodDays ?? 7 }} días
+              {{ stats.users?.free ?? 0 }} gratuitos
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle class="text-sm font-medium">Rachas Activas</CardTitle>
-            <FlameIcon class="h-4 w-4 text-orange-500" />
+            <CardTitle class="text-sm font-medium">Activos Hoy</CardTitle>
+            <ActivityIcon class="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div class="text-2xl font-bold">{{ stats.streaks?.activeToday ?? 0 }}</div>
+            <div class="text-2xl font-bold">{{ stats.usage?.activeToday ?? 0 }}</div>
             <p class="text-xs text-muted-foreground">
-              Promedio: {{ stats.streaks?.average ?? 0 }} días
+              {{ stats.usage?.activePeriod ?? 0 }} últimos {{ stats.periodDays ?? 7 }} días
             </p>
           </CardContent>
         </Card>
@@ -153,26 +139,26 @@ const getStatusBadge = (status: string) => {
       <div class="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle class="text-sm font-medium">Eventos Hoy</CardTitle>
-            <ActivityIcon class="h-4 w-4 text-indigo-500" />
+            <CardTitle class="text-sm font-medium">Tiempo Promedio</CardTitle>
+            <ClockIcon class="h-4 w-4 text-cyan-500" />
           </CardHeader>
           <CardContent>
-            <div class="text-2xl font-bold">{{ stats.events?.today ?? 0 }}</div>
+            <div class="text-2xl font-bold">{{ stats.usage?.avgSessionMinutes ?? 0 }} min</div>
             <p class="text-xs text-muted-foreground">
-              {{ stats.events?.period ?? 0 }} en {{ stats.periodDays ?? 7 }} días
+              por sesión
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle class="text-sm font-medium">Nichos Activos</CardTitle>
-            <LayersIcon class="h-4 w-4 text-cyan-500" />
+            <CardTitle class="text-sm font-medium">Estrellas Totales</CardTitle>
+            <StarIcon class="h-4 w-4 text-yellow-500" />
           </CardHeader>
           <CardContent>
-            <div class="text-2xl font-bold">{{ stats.niches?.active ?? 0 }}</div>
+            <div class="text-2xl font-bold">{{ stats.usage?.totalStars ?? 0 }}</div>
             <p class="text-xs text-muted-foreground">
-              de {{ stats.niches?.total ?? 0 }} totales
+              ganadas por niños
             </p>
           </CardContent>
         </Card>
@@ -196,8 +182,8 @@ const getStatusBadge = (status: string) => {
         <!-- Activity Timeline -->
         <Card>
           <CardHeader>
-            <CardTitle>Actividad Reciente</CardTitle>
-            <CardDescription>Eventos por día (últimos {{ stats.periodDays ?? 7 }} días)</CardDescription>
+            <CardTitle>Registros Recientes</CardTitle>
+            <CardDescription>Nuevos usuarios por día (últimos {{ stats.periodDays ?? 7 }} días)</CardDescription>
           </CardHeader>
           <CardContent>
             <div class="space-y-3">
@@ -211,7 +197,7 @@ const getStatusBadge = (status: string) => {
                 </span>
                 <div class="flex-1 h-6 bg-muted rounded overflow-hidden">
                   <div
-                    class="h-full bg-indigo-500 rounded transition-all"
+                    class="h-full bg-violet-500 rounded transition-all"
                     :style="{ width: `${(entry.count / timelineMax) * 100}%` }"
                   />
                 </div>
@@ -246,7 +232,12 @@ const getStatusBadge = (status: string) => {
                     </span>
                   </div>
                   <div>
-                    <p class="text-sm font-medium">{{ recentUser.name ?? 'Sin nombre' }}</p>
+                    <div class="flex items-center gap-2">
+                      <p class="text-sm font-medium">{{ recentUser.name ?? 'Sin nombre' }}</p>
+                      <Badge v-if="recentUser.isPremium" variant="secondary" class="text-xs">
+                        Premium
+                      </Badge>
+                    </div>
                     <p class="text-xs text-muted-foreground">{{ recentUser.email ?? '' }}</p>
                   </div>
                 </div>
@@ -270,37 +261,46 @@ const getStatusBadge = (status: string) => {
         </Card>
       </div>
 
-      <!-- Recent Subscriptions -->
-      <Card v-if="stats.recentSubscriptions?.length > 0">
+      <!-- Recent Children Profiles -->
+      <Card v-if="stats.recentChildren?.length > 0">
         <CardHeader>
-          <CardTitle>Suscripciones Recientes</CardTitle>
-          <CardDescription>Últimas suscripciones activas</CardDescription>
+          <CardTitle>Perfiles de Niños Recientes</CardTitle>
+          <CardDescription>Últimos perfiles creados</CardDescription>
         </CardHeader>
         <CardContent>
           <div class="space-y-4">
             <div
-              v-for="sub in stats.recentSubscriptions"
-              :key="sub.id"
+              v-for="child in stats.recentChildren"
+              :key="child.id"
               class="flex items-center justify-between p-3 rounded-lg border"
             >
-              <div>
-                <p class="font-medium">{{ sub.userName }}</p>
-                <p class="text-sm text-muted-foreground">{{ sub.userEmail }}</p>
-              </div>
               <div class="flex items-center gap-3">
-                <Badge :variant="getStatusBadge(sub.status).variant">
-                  {{ getStatusBadge(sub.status).label }}
-                </Badge>
+                <div class="w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center">
+                  <BabyIcon class="h-5 w-5 text-violet-500" />
+                </div>
+                <div>
+                  <p class="font-medium">{{ child.name }}</p>
+                  <p class="text-sm text-muted-foreground">Padre: {{ child.parentName }}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="text-right">
+                  <p class="text-sm font-medium">Nivel {{ child.currentLevel }}</p>
+                  <div class="flex items-center gap-1 text-xs text-muted-foreground">
+                    <StarIcon class="h-3 w-3 text-yellow-500" />
+                    {{ child.totalStars }}
+                  </div>
+                </div>
                 <span class="text-xs text-muted-foreground">
-                  {{ formatDate(sub.createdAt) }}
+                  {{ formatDate(child.createdAt) }}
                 </span>
               </div>
             </div>
             <NuxtLink
-              to="/subscriptions"
+              to="/children"
               class="flex items-center gap-1 text-sm text-primary hover:underline"
             >
-              Ver todas
+              Ver todos
               <ArrowUpRightIcon class="h-3 w-3" />
             </NuxtLink>
           </div>

@@ -1,0 +1,40 @@
+import { getAuthHeaders } from '~/server/utils/auth'
+
+/**
+ * GET /api/admin/progress/stats
+ * Obtener estadísticas globales de progreso
+ */
+export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig()
+
+  try {
+    const response = await $fetch(`${config.public.apiUrl}/progress/admin/stats`, {
+      method: 'GET',
+      headers: getAuthHeaders(event),
+    })
+
+    return response
+  } catch (error: any) {
+    const statusCode = error.statusCode || error.status || 500
+    const errorMessage = error.data?.error?.message || error.data?.message || error.message
+
+    if (statusCode === 401) {
+      throw createError({
+        statusCode: 401,
+        message: 'No autorizado. Por favor inicia sesión nuevamente.',
+      })
+    }
+
+    if (statusCode === 403) {
+      throw createError({
+        statusCode: 403,
+        message: 'No tienes permisos para acceder a esta sección.',
+      })
+    }
+
+    throw createError({
+      statusCode,
+      message: errorMessage || 'Error al obtener estadísticas de progreso',
+    })
+  }
+})

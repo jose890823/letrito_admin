@@ -1,5 +1,5 @@
 /**
- * Configuración de módulos - PublishSparks Admin
+ * Configuración de módulos - Letrito Admin
  *
  * Aquí se registran todos los módulos activos de la aplicación.
  * Para desactivar un módulo, simplemente comentar o eliminar su entrada.
@@ -32,12 +32,30 @@ export const modules: ModuleConfig[] = [
     allowedRoles: ['admin', 'super_admin'],
   },
   {
-    name: 'subscriptions',
+    name: 'children',
     enabled: true,
-    route: '/subscriptions',
-    icon: 'credit-card',
-    iconColor: '#06b6d4', // cyan-500
-    label: 'Suscripciones',
+    route: '/children',
+    icon: 'baby',
+    iconColor: '#8b5cf6', // violet-500
+    label: 'Perfiles de Niños',
+    allowedRoles: ['admin', 'super_admin'],
+  },
+  {
+    name: 'analytics',
+    enabled: true,
+    route: '/analytics',
+    icon: 'bar-chart-3',
+    iconColor: '#10b981', // emerald-500
+    label: 'Analíticas',
+    allowedRoles: ['admin', 'super_admin'],
+  },
+  {
+    name: 'progress',
+    enabled: true,
+    route: '/progress',
+    icon: 'trending-up',
+    iconColor: '#22c55e', // green-500
+    label: 'Progreso',
     allowedRoles: ['admin', 'super_admin'],
   },
   {
@@ -47,33 +65,6 @@ export const modules: ModuleConfig[] = [
     icon: 'wallet',
     iconColor: '#f59e0b', // amber-500
     label: 'Pagos',
-    allowedRoles: ['admin', 'super_admin'],
-  },
-  {
-    name: 'niches',
-    enabled: true,
-    route: '/niches',
-    icon: 'layers',
-    iconColor: '#8b5cf6', // violet-500
-    label: 'Nichos',
-    allowedRoles: ['admin', 'super_admin'],
-  },
-  {
-    name: 'generations',
-    enabled: true,
-    route: '/generations',
-    icon: 'sparkles',
-    iconColor: '#10b981', // emerald-500
-    label: 'Generaciones',
-    allowedRoles: ['admin', 'super_admin'],
-  },
-  {
-    name: 'streaks',
-    enabled: true,
-    route: '/streaks',
-    icon: 'flame',
-    iconColor: '#f97316', // orange-500
-    label: 'Rachas',
     allowedRoles: ['admin', 'super_admin'],
   },
   {
@@ -94,16 +85,6 @@ export const modules: ModuleConfig[] = [
     label: 'Mensajes',
     allowedRoles: ['admin', 'super_admin'],
   },
-  // TODO: Agregar más módulos de PublishSparks aquí
-  // {
-  //   name: 'prompts',
-  //   enabled: true,
-  //   route: '/prompts',
-  //   icon: 'message-square',
-  //   iconColor: '#22c55e', // green-500
-  //   label: 'Prompts',
-  //   allowedRoles: ['admin', 'super_admin'],
-  // },
 ]
 
 /**

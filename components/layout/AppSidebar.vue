@@ -84,13 +84,11 @@ import {
   ClockIcon,
   ClipboardListIcon,
   MailIcon,
-  // PublishSparks modules
-  CreditCardIcon,
   WalletIcon,
-  LayersIcon,
-  SparklesIcon,
-  FlameIcon,
   ActivityIcon,
+  // Letrito modules
+  BabyIcon,
+  BarChart3Icon,
 } from 'lucide-vue-next'
 import { getActiveModulesForRole } from '~/app/module-config'
 import { useAuth } from '~/modules/auth/composables/useAuth'
@@ -121,13 +119,11 @@ const iconMap: Record<string, any> = {
   clock: ClockIcon,
   'clipboard-list': ClipboardListIcon,
   mail: MailIcon,
-  // PublishSparks modules
-  'credit-card': CreditCardIcon,
   wallet: WalletIcon,
-  layers: LayersIcon,
-  sparkles: SparklesIcon,
-  flame: FlameIcon,
   activity: ActivityIcon,
+  // Letrito modules
+  baby: BabyIcon,
+  'bar-chart-3': BarChart3Icon,
 }
 
 const getModuleIcon = (icon?: string) => {

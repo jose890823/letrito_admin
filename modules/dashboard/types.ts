@@ -4,35 +4,28 @@ export interface DashboardStats {
     today: number
     period: number
     active: number
+    premium: number
+    free: number
   }
-  subscriptions: {
-    total: number
-    active: number
-    trial: number
-    cancelledPeriod: number
-  }
-  generations: {
+  children: {
     total: number
     today: number
     period: number
   }
-  streaks: {
-    total: number
+  usage: {
     activeToday: number
-    average: number
+    activePeriod: number
+    avgSessionMinutes: number
+    totalStars: number
   }
   events: {
     today: number
     period: number
   }
-  niches: {
-    total: number
-    active: number
-  }
   periodDays: number
   timeline: TimelineEntry[]
   recentUsers: RecentUser[]
-  recentSubscriptions: RecentSubscription[]
+  recentChildren: RecentChild[]
 }
 
 export interface TimelineEntry {
@@ -45,13 +38,15 @@ export interface RecentUser {
   name: string
   email: string
   createdAt: string
+  isPremium?: boolean
 }
 
-export interface RecentSubscription {
+export interface RecentChild {
   id: string
-  userName: string
-  userEmail: string
-  planType: string
-  status: string
+  name: string
+  parentName: string
+  parentEmail: string
+  currentLevel: number
+  totalStars: number
   createdAt: string
 }
